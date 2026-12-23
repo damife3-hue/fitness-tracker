@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lilita+One&display=swap");
+
+/* Colours and fonts now live in src/index.css so every page can share them. */
+
+.signup {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible", sans-serif;
+}
+
+.signup button, .signup input { font-family: inherit; }
+.signup button { cursor: pointer; }
+.signup :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.signup-top :focus-visible { outline-color: var(--mint); }
+.signup ::selection { background: var(--mint); color: var(--ink); }
+
+.signup-top { display: flex; flex-direction: column; gap: 18px; padding: 24px 24px 28px; background: var(--brand); border-radius: 0 0 32px 32px; }
+.signup-heading { display: flex; align-items: center; gap: 8px; }
+.signup-heading h1 { margin: 0; color: var(--surface); font: 400 30px/1.1 var(--display); }
+.signup-heading h1 span { color: var(--mint); }
+
+.card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--surface); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 8px 0 var(--ink); transform: rotate(-2deg); }
+.card-player { display: flex; align-items: center; gap: 14px; }
+.card-avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 72px; height: 80px; background: var(--mint); border: 3px solid var(--ink); border-radius: 14px; font: 48px var(--display); }
+.card-details { min-width: 0; flex: 1; }
+.card-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 30px/1.1 var(--display); }
+.card-rank { margin-top: 4px; color: var(--muted); font-size: 15px; }
+.badge { position: absolute; top: -18px; right: -8px; transform: rotate(10deg); }
+
+.xp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.xp-track { height: 14px; overflow: hidden; background: var(--track); border-radius: 7px; }
+.xp-fill { height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 300ms ease; }
+.xp-fill.is-full { transform: scaleX(1); }
+.xp-text { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
+.muted { color: var(--muted); }
+
+.signup-form { display: flex; flex-direction: column; gap: 12px; padding: 18px 24px 0; }
+.field-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 15px; font-weight: 700; }
+.xp-tag { color: var(--muted); }
+.xp-tag.is-earned { padding: 0 8px; background: var(--mint); color: var(--ink); border-radius: 6px; }
+.field-control { position: relative; display: flex; }
+.field-control input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; font-size: 16px; }
+.field-control input.has-toggle { padding-right: 72px; }
+.field-control input::placeholder { color: var(--muted); }
+.field-control input[aria-invalid="true"] { border-color: var(--danger); }
+.toggle { position: absolute; top: 2px; right: 4px; min-width: 60px; height: 44px; border: 0; background: transparent; color: var(--brand); font-size: 14px; font-weight: 700; }
+.field-error { margin: 4px 0 0; color: var(--danger); font-size: 13px; }
+.field-note { margin: 4px 0 0; color: var(--ink); font-size: 14px; font-weight: 700; }
+
+.submit { height: 56px; margin-top: 8px; background: var(--mint); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); font-size: 22px; transition: transform 150ms ease, box-shadow 150ms ease; }
+.signup .submit { font-family: var(--display); }
+.submit:hover:not(:disabled) { transform: translateY(-1px); }
+.submit:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+.submit:disabled { cursor: progress; opacity: 0.8; }
+
+.signin { margin: 18px 0 0; padding-bottom: 16px; color: var(--muted); font-size: 14px; text-align: center; }
+.signin a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand); font-weight: 700; text-decoration: none; }
+.signin a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-fill, .submit { transition: none; }
+  .submit:hover:not(:disabled) { transform: none; }
+}
