@@ -65,3 +65,6 @@
   .xp-fill, .submit { transition: none; }
   .submit:hover:not(:disabled) { transform: none; }
 }
+
+.charge { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.card-avatar.is-locked { background: var(--track); color: var(--muted); }
