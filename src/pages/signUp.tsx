@@ -56,6 +56,7 @@ export default function SignUp() {
     }
 
     setStatus("busy");
+    setCheckEmail(false);
     setSubmitError("");
 
     const { data, error } = await supabase.auth.signUp({
@@ -66,6 +67,12 @@ export default function SignUp() {
 
     if (error) {
       setSubmitError(error.message || "We couldn’t create your account. Try again.");
+      setStatus("idle");
+      return;
+    }
+
+    if (data.user?.identities?.length === 0) {
+      setSubmitError("An account with this email already exists. Try logging in.");
       setStatus("idle");
       return;
     }
