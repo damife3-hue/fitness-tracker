@@ -5,12 +5,13 @@ type ButtonProps = {
   type?: "button" | "submit";
   disabled?: boolean;
   onClick?: () => void;
+  variant?: "primary" | "outline";
 };
 
 // The main mint action button used across the app.
-export default function Button({ children, type = "button", disabled, onClick }: ButtonProps) {
+export default function Button({ children, type = "button", disabled, onClick, variant = "primary" }: ButtonProps) {
   return (
-    <button type={type} className="submit" disabled={disabled} onClick={onClick}>
+    <button type={type} className={variant === "outline" ? "outline-btn" : "submit"} disabled={disabled} onClick={onClick}>
       {children}
     </button>
   );

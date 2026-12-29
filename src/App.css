@@ -1,0 +1,25 @@
+/* Styles for the logged-in pages. Colours and fonts come from index.css. */
+
+/* Leaves room so the bottom nav never covers the last item. */
+.app-page { padding-bottom: 100px; }
+.app-body { display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 0; }
+.page-title { margin: 0; font: 400 30px/1.1 var(--display); }
+
+/* Cards */
+.panel { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; }
+.panel-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.panel-title { margin: 0; font: 400 20px/1.2 var(--display); }
+.panel-summary { color: var(--muted); font-size: 14px; font-weight: 700; }
+.panel-main { margin: 0; font: 400 28px/1.1 var(--display); }
+.panel-detail { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+
+/* Outline button, used for secondary actions */
+.signup .outline-btn { height: 48px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; font: 400 18px var(--display); }
+.signup .outline-btn:hover { background: var(--track); }
+
+/* Bottom navigation */
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); display: flex; justify-content: space-around; width: 100%; max-width: 430px; padding: 10px 16px; background: var(--surface); border-top: 2px solid var(--track); font-family: "Atkinson Hyperlegible", sans-serif; }
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 80px; padding: 8px 12px; border-radius: 14px; color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; }
+.nav-item:hover { background: var(--track); }
+.nav-item.active { background: var(--mint); }
+.nav-item:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
