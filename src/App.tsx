@@ -10,6 +10,7 @@ import AddLog from './pages/log'
 import AddWeeklyReflection from './pages/weeklyReflection'
 import AppLayout from './components/appLayout'
 import Profile from './pages/profile'
+import Progress from './pages/progress'
 
 function App() {
   const { user } = useAuth()
@@ -19,6 +20,7 @@ function App() {
       <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/progress" element={<Progress />} />
       </Route>
       <Route path="/signup" element={user ? <Navigate to="/" replace /> : <SignUp />} />
       <Route path="/login" element={user ? <Navigate to="/" replace /> : <LogIn />} />
