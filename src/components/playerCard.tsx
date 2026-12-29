@@ -2,9 +2,9 @@ type PlayerCardProps = {
   name: string; // the real name, or "" if there isn't one yet
   fallbackName: string; // shown on the card when name is empty
   rank: string; // the line under the name
-  bars: boolean[]; // one progress bar per item, true means filled
+  bars: (boolean | number)[]; // true or false, or a number from 0 to 1 for a part-filled bar  barsLabel?: string; // if given, screen readers announce the bars with this text
   barsLabel?: string; // if given, screen readers announce the bars with this text
-  caption?: { left: string; right: string }; // optional line under the bars
+  caption?: { left: string; right?: string }; // optional line under the bars
   unlocked: boolean; // false shows a padlock badge, true shows a star badge
   avatarLocked?: boolean; // greys out the avatar until the user is in
   live?: boolean; // true makes screen readers announce changes to the name and rank
