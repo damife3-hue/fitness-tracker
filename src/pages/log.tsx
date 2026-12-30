@@ -3,6 +3,7 @@ import "../App.css"
 import PageHeader from "../components/pageHeader";
 import Button from "../components/button";
 import TextField from "../components/textField";
+import LogsCard from "../components/logsCard";
 import { useState } from "react";
 
 export default function AddLog() {
@@ -62,11 +63,26 @@ export default function AddLog() {
         {type === "workout" ? "Save Workout" : "Save Meal"}
       </Button>
 
+    
+      <h2 style={{ marginBottom: "1px" }}>Recent Logs</h2>
+
+      <LogsCard 
+        title="Upper Body" 
+        type="workout"
+        figure={60}
+      ></LogsCard>
       
+      <LogsCard 
+        title="Chicken and Rice" 
+        type="meal"
+        figure={500}
+      ></LogsCard>
       
-      <h1>Add Log</h1>
-      
-      <p>Coming soon.</p>
+      <LogsCard 
+          title="Leg day" 
+          type="workout"
+          figure={500}
+        ></LogsCard>
       
       <Link to="/goal">Beans</Link>
     </main>
