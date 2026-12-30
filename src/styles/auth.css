@@ -12,6 +12,12 @@
   font-family: "Atkinson Hyperlegible", sans-serif;
 }
 
+.back-link {
+  color: white;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
 .signup button, .signup input { font-family: inherit; }
 .signup button { cursor: pointer; }
 .signup :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
