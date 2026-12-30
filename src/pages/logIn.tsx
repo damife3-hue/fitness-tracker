@@ -8,7 +8,7 @@ import TextField from "../components/textField";
 import PasswordField from "../components/passwordField";
 import Button from "../components/button";
 import AuthSwitch from "../components/authSwitch";
-import "../styles/auth.css";
+import "../App.css";
 
 const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
